@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – Salida de equipos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#0E1B2B; --bg2:#0B1723; --card:#1B2B3A; --card2:#223344; --border:#2A3B4C; --field:#30404F;
+  --lime:#A1FF0B; --lime-dim:#5C8F12; --lime-soft:rgba(161,255,11,.12);
+  --text:#FFFFFF; --dim:#8D9AA6; --dim2:#5E6E7D;
+  --amber:#F5A623; --amber-soft:rgba(245,166,35,.14);
+  --red:#EF4444; --red-soft:rgba(239,68,68,.13);
+  --green:#22C55E; --green-soft:rgba(34,197,94,.13);
+  --blue:#4DA3FF; --blue-soft:rgba(77,163,255,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:#06101A;color:var(--text);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit}
+
+.page{display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:28px 20px 60px;flex-wrap:wrap}
+.side{width:280px;display:flex;flex-direction:column;gap:14px}
+.panel{background:#0F1E2E;border:1px solid var(--border);border-radius:16px;padding:16px}
+.panel h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-bottom:10px}
+.seg{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;font-size:12px;font-weight:600;padding:8px 4px;border-radius:9px;color:var(--dim)}
+.seg button.on{background:var(--lime);color:#0B1A06}
+.ctl{margin-top:12px}
+.ctl label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:6px}
+.simbtn{width:100%;text-align:left;font-size:12px;font-weight:600;color:var(--lime);border:1px solid var(--lime-dim);border-radius:11px;padding:9px 12px;margin-top:8px}
+.simbtn:disabled{opacity:.3;cursor:not-allowed}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:8px}
+.note{font-size:11.5px;color:var(--dim);line-height:1.55}
+.note b{color:var(--text);font-weight:600}
+
+.phone{width:390px;height:844px;background:var(--bg);border-radius:44px;border:10px solid #000;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.status{height:50px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:15px;font-weight:600}
+.status .r{display:flex;gap:6px;align-items:center;font-size:12px}
+.batt{width:24px;height:12px;border:1.5px solid #fff;border-radius:3px;padding:1.5px}
+.batt i{display:block;height:100%;width:70%;background:#FFD60A;border-radius:1px}
+.appbar{height:56px;display:flex;align-items:center;justify-content:center;position:relative}
+.appbar .back{position:absolute;left:14px;top:12px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--lime)}
+.appbar .t{font-size:19px;font-weight:700}
+.screen{position:absolute;top:106px;left:0;right:0;bottom:0;overflow-y:auto;padding:4px 18px 110px}
+.screen::-webkit-scrollbar{width:0}
+.bottom-bar{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 26px;background:linear-gradient(180deg,rgba(14,27,43,0),var(--bg) 30%)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px}
+.ico-box{width:46px;height:46px;border-radius:13px;background:#2B4433;display:flex;align-items:center;justify-content:center;color:var(--lime);flex-shrink:0}
+.btn-lime{background:var(--lime);color:#0E2104;font-weight:600;font-size:15px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn-lime:disabled{opacity:.35;cursor:not-allowed}
+.btn-ghost{border:1px solid var(--field);color:#DCE3E9;font-weight:600;font-size:14px;height:48px;border-radius:13px;width:100%}
+.btn-red{border:1px solid rgba(239,68,68,.55);color:#FF8A8A;font-weight:600;font-size:14px;height:48px;border-radius:13px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.sec-t{font-size:12px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:20px 2px 10px}
+.pill{font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.pill.lime{background:var(--lime-soft);color:var(--lime)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.red{background:var(--red-soft);color:#FF8A8A}
+.pill.green{background:var(--green-soft);color:#6EE7A0}
+.pill.blue{background:var(--blue-soft);color:#9CC4FF}
+.pill.grey{background:#2A3A4A;color:#B9C4CE}
+
+.item{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px;width:100%;text-align:left;display:block}
+.item-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.item .code{font-size:13.5px;font-weight:600}
+.item .desc{font-size:12px;color:var(--dim);margin-top:3px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kv div{background:var(--bg);border-radius:12px;padding:9px 11px}
+.kv div.full{grid-column:1/-1}
+.kv small{display:block;font-size:10.5px;color:var(--dim)}
+.kv b{font-size:12.5px;font-weight:600}
+
+.lbl{display:block;font-size:12px;color:var(--dim);font-weight:500;margin:16px 2px 7px}
+.inp{width:100%;height:48px;background:transparent;border:1px solid var(--field);border-radius:13px;padding:0 14px;font-size:13.5px;color:var(--text);outline:none;color-scheme:dark}
+.inp:focus{border-color:var(--lime-dim)}
+textarea.inp{height:90px;padding:12px 14px;resize:none}
+.days{margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:12px;color:#C7D0D8;line-height:1.5}
+.days b{color:var(--lime)}
+
+.ap{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--border)}
+.ap:first-of-type{border-top:0}
+.ap .av{width:34px;height:34px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--dim);flex-shrink:0}
+.ap .tx{flex:1;min-width:0}
+.ap .tx b{display:block;font-size:13px;font-weight:600}
+.ap .tx small{font-size:11px;color:var(--dim)}
+.rule{margin-top:10px;background:var(--bg);border:1px dashed #3A4B5C;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#C7D0D8;line-height:1.55}
+
+.tl{display:flex;gap:12px}
+.tl .dotcol{display:flex;flex-direction:column;align-items:center}
+.tl .dot{width:14px;height:14px;border-radius:50%;margin-top:3px;background:#34475A;flex-shrink:0}
+.tl .dot.ok{background:var(--lime)}
+.tl .dot.red{background:var(--red)}
+.tl .ln{width:2px;flex:1;background:var(--border);margin:3px 0}
+.tl:last-child .ln{display:none}
+.tl .tx{padding-bottom:16px}
+.tl .tx b{display:block;font-size:13px;font-weight:600}
+.tl .tx b.off{color:var(--dim)}
+.tl .tx small{font-size:11.5px;color:var(--dim)}
+
+.vpn{display:flex;align-items:center;gap:12px;border-radius:16px;padding:14px;margin-top:12px}
+.vpn.on{background:var(--lime-soft);border:1px solid var(--lime-dim)}
+.vpn.prog{background:var(--blue-soft);border:1px solid rgba(77,163,255,.35)}
+.vpn.off{background:#1A2836;border:1px solid var(--border)}
+.vpn .tx b{display:block;font-size:13.5px;font-weight:600}
+.vpn .tx small{font-size:11.5px;color:var(--dim)}
+
+.task{margin-top:12px;background:var(--card);border:1px solid var(--amber);border-radius:16px;padding:14px}
+.task .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.task b{font-size:13.5px;font-weight:600}
+.task p{font-size:12px;color:#C7D0D8;margin-top:6px;line-height:1.5}
+.task small{display:block;font-size:11px;color:var(--dim);margin-top:6px}
+
+.empty{text-align:center;color:var(--dim);font-size:12.5px;padding:40px 10px}
+.toast{position:absolute;left:18px;right:18px;top:116px;background:var(--lime);color:#0E2104;font-size:12.5px;font-weight:600;padding:11px 14px;border-radius:12px;z-index:40;display:none}
+.done{text-align:center;padding-top:40px}
+.done .big{width:76px;height:76px;border-radius:50%;background:var(--lime);color:#0E2104;font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.done .t{font-size:18px;font-weight:700}
+.done .s{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="side">
+    <div class="panel">
+      <h3>Vista</h3>
+      <div class="seg" id="segView">
+        <button class="on" data-v="sol">Solicitante</button>
+        <button data-v="apr">Aprobador</button>
+      </div>
+      <div class="ctl" id="ctlAprob" style="display:none">
+        <label>Aprobar como</label>
+        <div class="seg" id="segAprob">
+          <button class="on" data-v="jefe">Jefe directo</button>
+          <button data-v="n1">SISTEMAS</button>
+          <button data-v="n2">REDES</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Estados</h3>
+      <div class="legend">
+        <span><span class="pill amber">Pendiente</span> En flujo de aprobación</span>
+        <span><span class="pill green">Aprobada</span> VPN programada</span>
+        <span><span class="pill lime">VPN activa</span> Dentro del permiso</span>
+        <span><span class="pill grey">Finalizada</span> VPN desactivada</span>
+        <span><span class="pill red">Rechazada</span> No aprobada</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="status"><span>9:30</span><span class="r">4G <span class="batt"><i></i></span></span></div>
+    <div class="appbar">
+      <button class="back" aria-label="Volver" onclick="goBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+      <div class="t" id="title">Salida de equipos</div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="screen" id="screen"></div>
+    <div class="bottom-bar" id="bottomBar"></div>
+  </div>
+</div>
+
+<script>
+const ICON_PC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>';
+const ICON_SH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+const NAMES={jefe:'Jefe directo',n1:'SISTEMAS',n2:'REDES'};
+
+let S, view='sol', who='jefe', nav=[];
+function fresh(){
+  return {seq:6,reqs:[
+    {id:5,ini:'2026-12-18',fin:'2026-12-22',motivo:'[Motivo]',ap:{jefe:'A',n1:null,n2:null},fase:null,tarea:false,creada:'2026-12-15'},
+    {id:4,ini:'2026-12-14',fin:'2026-12-19',motivo:'[Motivo]',ap:{jefe:'A',n1:null,n2:'A'},fase:'ini',tarea:false,creada:'2026-12-10'},
+    {id:3,ini:'2026-12-02',fin:'2026-12-04',motivo:'[Motivo]',ap:{jefe:'A',n1:'A',n2:null},fase:'fin',tarea:true,creada:'2026-11-28'},
+    {id:2,ini:'2026-11-10',fin:'2026-11-12',motivo:'[Motivo]',ap:{jefe:'A',n1:'A',n2:'A'},fase:'fin',tarea:false,creada:'2026-11-06'},
+    {id:1,ini:'2026-10-02',fin:'2026-10-03',motivo:'[Motivo]',ap:{jefe:'R',n1:null,n2:null},fase:null,tarea:false,creada:'2026-09-29'}
+  ]};
+}
+function reset(){S=fresh();nav=[];go('lista');}
+const fmt=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y};
+const dias=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
+
+function estado(r){
+  if(r.ap.jefe==='R')return 'R';
+  if(r.ap.n1==='R'&&r.ap.n2==='R')return 'R';
+  if(r.ap.jefe==='A'&&(r.ap.n1==='A'||r.ap.n2==='A')){
+    if(r.fase==='fin')return 'F';
+    if(r.fase==='ini')return 'V';
+    return 'A';
+  }
+  return 'P';
+}
+function pill(r){
+  const e=estado(r);
+  return {P:'<span class="pill amber">Pendiente</span>',A:'<span class="pill green">Aprobada</span>',V:'<span class="pill lime">VPN activa</span>',F:'<span class="pill grey">Finalizada</span>',R:'<span class="pill red">Rechazada</span>'}[e];
+}
+function apPill(v){return v==='A'?'<span class="pill green">Aprobó</span>':v==='R'?'<span class="pill red">Rechazó</span>':'<span class="pill amber">Pendiente</span>';}
+
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2200);}
+
+function go(scr,arg,push=true){
+  if(push&&nav.length&&nav[nav.length-1][0]===scr&&nav[nav.length-1][1]===arg){}else if(push)nav.push([scr,arg]);
+  render();
+}
+function goBack(){if(nav.length>1){nav.pop();render();}}
+function cur(){return nav[nav.length-1]||['lista'];}
+
+function render(){
+  const [scr,arg]=cur();
+  const sc=document.getElementById('screen'),bb=document.getElementById('bottomBar'),tt=document.getElementById('title');
+  bb.innerHTML='';
+
+  if(view==='sol'){
+    if(scr==='lista'){
+      tt.textContent='Salida de equipos';
+      let h='<div class="card" style="display:flex;gap:12px;align-items:center"><div class="ico-box">'+ICON_PC+'</div><div><div style="font-size:11px;color:var(--dim)">Activo asociado a tu usuario</div><div style="font-size:15px;font-weight:600">[Código del activo]</div><div style="font-size:12px;color:var(--dim)">[Descripción del activo]</div></div></div>';
+      h+='<div class="sec-t">Mis solicitudes</div>';
+      S.reqs.slice().sort((a,b)=>b.id-a.id).forEach(r=>{
+        h+='<button class="item" onclick="go(\'det\','+r.id+')"><div class="item-top"><div><div class="code">Solicitud #'+r.id+'</div><div class="desc">'+fmt(r.ini)+' – '+fmt(r.fin)+' · '+dias(r.ini,r.fin)+' días</div></div>'+pill(r)+'</div></button>';
+      });
+      sc.innerHTML=h;
+      bb.innerHTML='<button class="btn-lime" onclick="go(\'nueva\')">+ Nueva solicitud</button>';
+    }
+    if(scr==='nueva'){
+      tt.textContent='Nueva solicitud';
+      sc.innerHTML='<div class="card" style="display:flex;gap:12px;align-items:center"><div class="ico-box">'+ICON_PC+'</div><div><div style="font-size:11px;color:var(--dim)">Equipo que sale</div><div style="font-size:15px;font-weight:600">[Código del activo]</div><div style="font-size:12px;color:var(--dim)">[Descripción del activo]</div></div></div>'+
+      '<div class="row2"><div><label class="lbl" for="fi">Fecha de inicio</label><input class="inp" type="date" id="fi" value="2026-12-18" oninput="upd()"></div><div><label class="lbl" for="ff">Fecha fin</label><input class="inp" type="date" id="ff" value="2026-12-22" oninput="upd()"></div></div>'+
+      '<div class="days" id="days"></div>'+
+      '<label class="lbl" for="mo">Motivo</label><textarea class="inp" id="mo" placeholder="Escribe el motivo de la salida del equipo" oninput="upd()"></textarea>';
+      bb.innerHTML='<button class="btn-lime" id="send" onclick="enviar()">Enviar solicitud</button>';
+      upd();
+    }
+    if(scr==='enviada'){
+      tt.textContent='Solicitud enviada';
+      sc.innerHTML='<div class="done"><div class="big">✓</div><div class="t">Solicitud enviada</div><div class="s">Le llegó a tu jefe directo, SISTEMAS y REDES.<br>Te avisaremos cuando se apruebe o se rechace.</div></div>';
+      bb.innerHTML='<button class="btn-lime" onclick="nav=[[\'lista\']];go(\'det\','+arg+')">Ver solicitud</button>';
+    }
+    if(scr==='det'){
+      const r=S.reqs.find(x=>x.id===arg);tt.textContent='Solicitud #'+r.id;
+      sc.innerHTML=detalleHtml(r,false);
+    }
+  } else {
+    if(scr==='lista'){
+      tt.textContent='Aprobaciones';
+      const pend=S.reqs.filter(r=>estado(r)==='P'&&!r.ap[who]);
+      let h='<div class="sec-t">Pendientes · '+NAMES[who]+'</div>';
+      if(!pend.length)h+='<div class="empty">No tienes solicitudes pendientes.</div>';
+      pend.forEach(r=>{h+='<button class="item" onclick="go(\'det\','+r.id+')"><div class="item-top"><div><div class="code">[Nombre del solicitante]</div><div class="desc">Solicitud #'+r.id+' · '+fmt(r.ini)+' – '+fmt(r.fin)+' · '+dias(r.ini,r.fin)+' días</div></div><span class="pill amber">Pendiente</span></div></button>';});
+      const hist=S.reqs.filter(r=>r.ap[who]);
+      if(hist.length){h+='<div class="sec-t">Respondidas</div>';hist.forEach(r=>{h+='<button class="item" onclick="go(\'det\','+r.id+')"><div class="item-top"><div><div class="code">[Nombre del solicitante]</div><div class="desc">Solicitud #'+r.id+' · '+fmt(r.ini)+' – '+fmt(r.fin)+'</div></div>'+pill(r)+'</div></button>';});}
+      sc.innerHTML=h;
+    }
+    if(scr==='det'){
+      const r=S.reqs.find(x=>x.id===arg);tt.textContent='Solicitud #'+r.id;
+      sc.innerHTML=detalleHtml(r,true);
+      if(estado(r)==='P'&&!r.ap[who])bb.innerHTML='<div class="row2"><button class="btn-red" onclick="responder('+r.id+',\'R\')">Rechazar</button><button class="btn-lime" onclick="responder('+r.id+',\'A\')">Aprobar</button></div>';
+    }
+  }
+}
+
+function detalleHtml(r,apr){
+  const e=estado(r);
+  let h='<div class="card"><div class="item-top"><div><div style="font-size:11px;color:var(--dim)">'+(apr?'Solicitante':'Equipo')+'</div><div style="font-size:16px;font-weight:700">'+(apr?'[Nombre del solicitante]':'[Código del activo]')+'</div></div>'+pill(r)+'</div>'+
+  '<div class="kv">'+(apr?'<div class="full"><small>Activo</small><b>[Código del activo] · [Descripción del activo]</b></div>':'')+
+  '<div><small>Fecha de inicio</small><b>'+fmt(r.ini)+'</b></div><div><small>Fecha fin</small><b>'+fmt(r.fin)+'</b></div>'+
+  '<div><small>Días</small><b>'+dias(r.ini,r.fin)+'</b></div><div><small>Solicitada</small><b>'+fmt(r.creada)+'</b></div>'+
+  '<div class="full"><small>Motivo</small><b>'+r.motivo+'</b></div></div></div>';
+
+  h+='<div class="sec-t">Aprobaciones</div><div class="card" style="padding:14px 16px">';
+  [['jefe','JD','Obligatorio'],['n1','SI','Al menos 1 de 2'],['n2','RE','Al menos 1 de 2']].forEach(([k,a,s])=>{
+    h+='<div class="ap"><div class="av">'+a+'</div><div class="tx"><b>'+NAMES[k]+(apr&&k===who?' (tú)':'')+'</b><small>'+s+'</small></div>'+apPill(r.ap[k])+'</div>';
+  });
+  h+='</div>';
+
+  if(e!=='P'&&e!=='R'){
+    h+='<div class="sec-t">VPN</div>';
+    if(e==='A')h+='<div class="vpn prog"><div class="ico-box" style="background:rgba(77,163,255,.18);color:#9CC4FF">'+ICON_SH+'</div><div class="tx"><b>VPN programada</b><small>Se activa el '+fmt(r.ini)+' a las 00:00 y se desactiva el '+fmt(r.fin)+' a las 23:59</small></div></div>';
+    if(e==='V')h+='<div class="vpn on"><div class="ico-box">'+ICON_SH+'</div><div class="tx"><b>VPN activa</b><small>Se desactiva automáticamente el '+fmt(r.fin)+' a las 23:59</small></div></div>';
+    if(e==='F')h+='<div class="vpn off"><div class="ico-box" style="background:#26384A;color:var(--dim)">'+ICON_SH+'</div><div class="tx"><b>VPN desactivada</b><small>Terminó el permiso el '+fmt(r.fin)+' a las 23:59</small></div></div>';
+  }
+
+  return h;
+}
+function taskHtml(r){
+  return '<div class="task"><div class="h"><b>Llevar equipo a revisión</b><span class="pill amber">Sujeto a aprobación</span></div><p>Lleva [Código del activo] al equipo técnico de sistemas para revisión y valoración.</p><small>Creada por COORSISTEM · Solicitud #'+r.id+' · '+fmt(r.fin)+'</small></div>';
+}
+
+function upd(){
+  const a=document.getElementById('fi').value,b=document.getElementById('ff').value,m=document.getElementById('mo').value.trim();
+  const ok=a&&b&&b>=a;
+  document.getElementById('days').innerHTML=ok?'Permiso por <b>'+dias(a,b)+' días</b>. La VPN se activa el '+fmt(a)+' a las 00:00 y se desactiva el '+fmt(b)+' a las 23:59.':'<span style="color:#FF8A8A">La fecha fin no puede ser anterior a la fecha de inicio.</span>';
+  const s=document.getElementById('send');if(s)s.disabled=!(ok&&m);
+}
+function enviar(){
+  const r={id:S.seq++,ini:document.getElementById('fi').value,fin:document.getElementById('ff').value,motivo:'[Motivo]',ap:{jefe:null,n1:null,n2:null},fase:null,tarea:false,creada:'2026-12-15'};
+  S.reqs.push(r);nav=[['lista']];go('enviada',r.id);
+}
+function responder(id,v){
+  const r=S.reqs.find(x=>x.id===id);r.ap[who]=v;
+  toast(v==='A'?'Aprobaste la solicitud':'Rechazaste la solicitud');
+  render();
+}
+
+function bindSeg(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.v);});}
+bindSeg('segView',v=>{view=v;document.getElementById('ctlAprob').style.display=v==='apr'?'block':'none';nav=[['lista']];render();});
+bindSeg('segAprob',v=>{who=v;nav=[['lista']];render();});
+reset();
+</script>
+</body>
+</html>
